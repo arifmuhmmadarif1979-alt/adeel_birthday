@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday Adeel!</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;
+    font-family:Georgia,serif;color:#633b50;
+    background:radial-gradient(circle at top,#fff7fb,#f8dce9 55%,#efc4d8)}
+  .card{width:min(560px,100%);text-align:center;padding:38px 26px;border:1px solid #ffffffb8;
+    border-radius:28px;background:#ffffffd9;box-shadow:0 18px 55px #9b54752b}
+  .tiny{letter-spacing:4px;text-transform:uppercase;font:12px Arial,sans-serif;color:#b66b8c}
+  h1{font-size:clamp(38px,9vw,62px);margin:14px 0;color:#a64f78}
+  .cake{font-size:76px;margin:16px 0;filter:drop-shadow(0 6px 5px #d9a1b5)}
+  p{font-size:18px;line-height:1.7;margin:16px auto;max-width:440px}
+  .wish{background:#fff3f8;border-radius:18px;padding:18px;margin-top:22px}
+  button{border:0;border-radius:999px;padding:13px 24px;margin-top:22px;
+    background:#b85d83;color:white;font-size:16px;cursor:pointer}
+  #surprise{display:none;margin-top:18px;color:#9d4d72;font-size:19px;line-height:1.6}
+  .footer{margin-top:25px;font:12px Arial,sans-serif;color:#ad7890}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="tiny">A little birthday surprise</div>
+  <div class="cake">🎂</div>
+  <h1>Happy Birthday, Adeel!</h1>
+  <p>Today is all about celebrating you. May your new year of life bring you happiness, success, good health, and countless beautiful moments. 💗</p>
+  <section class="wish">
+    <strong>A special dua for you</strong>
+    <p>May Allah bless you, protect you, make your dreams easier to reach, and keep a smile on your face. Ameen. 🌸</p>
+  </section>
+  <button onclick="document.getElementById('surprise').style.display='block';this.textContent='A little wish just for you 💗'">
+    Open your surprise 💌
+  </button>
+  <div id="surprise">You deserve a day as wonderful as the happiness you bring to the people around you. Keep shining, Adeel! ✨</div>
+  <div class="footer">Made with warm wishes ♡</div>
+</main>
+</body>
+</html>
