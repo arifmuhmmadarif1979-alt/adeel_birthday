@@ -1,0 +1,258 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Adeel ❤️</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  padding:20px;
+  background:linear-gradient(135deg,#25002e,#7b1fa2,#e91e63);
+  color:white;
+  font-family:Arial,sans-serif;
+  text-align:center;
+}
+.container{
+  max-width:650px;
+  margin:35px auto;
+  padding:30px 20px;
+  background:#ffffff20;
+  border:1px solid #ffffff50;
+  border-radius:25px;
+  box-shadow:0 10px 30px #0005;
+}
+h1{color:#ffe0f0}
+p{font-size:17px;line-height:1.8}
+input{
+  padding:14px;
+  width:85%;
+  max-width:300px;
+  border:0;
+  border-radius:12px;
+  text-align:center;
+  margin:12px;
+}
+button{
+  background:#ff69a8;
+  color:white;
+  border:0;
+  border-radius:25px;
+  padding:13px 22px;
+  margin:8px;
+  font-size:16px;
+  cursor:pointer;
+}
+button:hover{background:#e83e91}
+.hidden{display:none}
+.message{
+  background:#ffffff25;
+  padding:20px;
+  border-radius:15px;
+  min-height:90px;
+}
+.gift{
+  display:inline-block;
+  font-size:60px;
+  margin:15px;
+  cursor:pointer;
+}
+.heart{
+  position:fixed;
+  bottom:-30px;
+  animation:float 7s linear forwards;
+  pointer-events:none;
+}
+@keyframes float{
+  to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="welcome">
+  <h1>🎁 A Special Surprise 🎁</h1>
+  <p>Someone has prepared something special for you!</p>
+  <p>Enter your secret password ❤️</p>
+  <input type="password" id="password" placeholder="Enter password">
+  <br>
+  <button onclick="unlock()">Open Surprise ✨</button>
+  <p id="error"></p>
+</div>
+
+<div class="container hidden" id="messages">
+  <h1>20 Little Messages 💌</h1>
+  <h2 id="number"></h2>
+  <p class="message" id="messageText"></p>
+  <button onclick="nextMessage()">Next Message ❤️</button>
+</div>
+
+<div class="container hidden" id="gifts">
+  <h1>Three Special Gifts 🎁</h1>
+  <p>Tap each gift to discover your surprise!</p>
+  <div>
+    <span class="gift" onclick="openGift(0)">🎁</span>
+    <span class="gift" onclick="openGift(1)">🎀</span>
+    <span class="gift" onclick="openGift(2)">💝</span>
+  </div>
+  <p id="giftText">Your surprises are waiting...</p>
+  <button id="letterButton" class="hidden" onclick="showLetter()">Open Secret Letter 💌</button>
+</div>
+
+<div class="container hidden" id="letter">
+  <h1>A Letter For You ❤️</h1>
+  <p>
+    Dear Adeel,<br><br>
+    Today is all about celebrating you.
+    May your life be filled with happiness,
+    success, peace and beautiful memories.
+    Keep smiling and never stop believing
+    in your dreams.<br><br>
+    You deserve all the wonderful things
+    life has to offer.<br><br>
+    Happy Birthday! 🎂❤️
+  </p>
+  <button onclick="showQuestion()">One Last Surprise ✨</button>
+</div>
+
+<div class="container hidden" id="question">
+  <h1>Did You Like This Surprise? 🥹</h1>
+  <p>I hope this little website made you smile!</p>
+  <button onclick="answer('Yay! Mission successful! 🎉❤️')">Yes ❤️</button>
+  <button onclick="answer('Sending you another big birthday wish! 🎂')">Of course! 🎀</button>
+  <p id="answerText"></p>
+  <button onclick="showFinal()">Continue ✨</button>
+</div>
+
+<div class="container hidden" id="final">
+  <h1>🎂 HAPPY BIRTHDAY ADEEL! 🎂</h1>
+  <p>
+    May every new day bring you reasons to smile.
+    May your dreams come true and your life
+    be full of success and happiness.
+  </p>
+  <h1>🎉🥳💖🎁</h1>
+  <p>Stay blessed and keep smiling!</p>
+  <button onclick="location.reload()">Replay Surprise 🔄</button>
+</div>
+
+<script>
+const PASSWORD = "03022026";
+
+const messages = [
+"Today is your special day. Enjoy every moment! 🎂",
+"May happiness always find its way to you. ❤️",
+"You deserve countless reasons to smile.",
+"Never stop believing in your dreams. ✨",
+"Keep shining and spreading positivity.",
+"Your happiness matters. 😊",
+"May success follow you everywhere.",
+"May your wishes become beautiful realities.",
+"Keep making wonderful memories.",
+"Every birthday is a new beginning. 🎉",
+"May your days be full of laughter.",
+"Always stay confident and strong.",
+"May life surprise you in the best ways.",
+"Never forget how special this day is.",
+"May peace and happiness stay with you.",
+"Keep being your wonderful self.",
+"Here is to more adventures and memories!",
+"May all your hard work bring success.",
+"Today, celebrate yourself!",
+"One more time: Happy Birthday Adeel! ❤️"
+];
+
+const gifts = [
+"🎁 Surprise 1: A big wish for endless happiness!",
+"🎀 Surprise 2: May all your dreams come true!",
+"💝 Surprise 3: You deserve a beautiful year ahead!"
+];
+
+let current = 0;
+let opened = [];
+
+function hideAll(){
+  document.querySelectorAll(".container").forEach(
+    box => box.classList.add("hidden")
+  );
+}
+
+function unlock(){
+  if(document.getElementById("password").value === PASSWORD){
+    hideAll();
+    document.getElementById("messages").classList.remove("hidden");
+    showMessage();
+  }else{
+    document.getElementById("error").textContent =
+      "Wrong password! Please try again ❤️";
+  }
+}
+
+function showMessage(){
+  document.getElementById("number").textContent =
+    "Message " + (current + 1) + " of 20";
+  document.getElementById("messageText").textContent =
+    messages[current];
+}
+
+function nextMessage(){
+  current++;
+  if(current < messages.length){
+    showMessage();
+  }else{
+    hideAll();
+    document.getElementById("gifts").classList.remove("hidden");
+  }
+}
+
+function openGift(index){
+  if(!opened.includes(index)){
+    opened.push(index);
+  }
+  document.getElementById("giftText").textContent = gifts[index];
+
+  if(opened.length === 3){
+    document.getElementById("letterButton").classList.remove("hidden");
+  }
+}
+
+function showLetter(){
+  hideAll();
+  document.getElementById("letter").classList.remove("hidden");
+}
+
+function showQuestion(){
+  hideAll();
+  document.getElementById("question").classList.remove("hidden");
+}
+
+function answer(text){
+  document.getElementById("answerText").textContent = text;
+}
+
+function showFinal(){
+  hideAll();
+  document.getElementById("final").classList.remove("hidden");
+}
+
+function makeHeart(){
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.textContent = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random()*25) + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(),7000);
+}
+
+setInterval(makeHeart,700);
+</script>
+
+</body>
+</html>
